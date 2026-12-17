@@ -4470,3 +4470,435 @@ body.loading {
         display: none !important;
     }
 }
+
+/* Phase 1: Accessibility, Touch Cursor & Fixed Header Anchor Offset */
+html {
+    scroll-padding-top: 90px;
+}
+
+@media (hover: none), (pointer: coarse) {
+    #cursor {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================================
+   PHASE 2A + 2B COMPONENTS
+   ========================================================= */
+
+/* Client Logo Showcase */
+.client-logos-section {
+    padding: 36px 5vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.client-logos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.client-logos-heading {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #555555;
+    margin: 0;
+}
+
+.marquee-pause-btn {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: #111111;
+}
+
+.marquee-pause-btn:hover,
+.marquee-pause-btn:focus-visible {
+    border-color: #5D33B0;
+    color: #5D33B0;
+}
+
+.client-marquee {
+    display: flex;
+    width: max-content;
+    gap: 48px;
+    animation: clientMarquee 28s linear infinite;
+}
+
+.client-marquee:hover,
+.client-marquee:focus-within,
+.client-marquee.is-paused {
+    animation-play-state: paused;
+}
+
+.client-marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+.client-logo-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.client-logo-item:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.client-logo-item img {
+    height: 40px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+}
+
+@keyframes clientMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Service Divisions */
+.divisions-section {
+    padding: 80px 5vw;
+    background: #ffffff;
+}
+
+.divisions-header h2,
+.process-header h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: 0.02em;
+    margin: 8px 0 36px;
+    color: #111111;
+}
+
+.divisions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.division-card {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #fafafa;
+}
+
+.division-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    color: #5D33B0;
+    letter-spacing: 0.1em;
+}
+
+.division-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    margin: 0;
+    color: #111111;
+}
+
+.division-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #444444;
+    margin: 0;
+}
+
+.division-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.division-tags .tag {
+    text-decoration: none;
+}
+
+.division-link {
+    margin-top: auto;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5D33B0;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Featured Case Study */
+.featured-case-section {
+    padding: 80px 5vw;
+    background: #111111;
+    color: #ffffff;
+}
+
+.featured-case-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.featured-case-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    margin: 8px 0 16px;
+    color: #ffffff;
+}
+
+.featured-case-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #d4d4d8;
+    margin-bottom: 20px;
+}
+
+.featured-case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.device-preview-desktop {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #1c1c1e;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.device-preview-desktop img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* How We Work Process */
+.process-section {
+    padding: 80px 5vw;
+    background: #ffffff;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.process-step {
+    border-top: 2px solid #5D33B0;
+    padding-top: 20px;
+}
+
+.process-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    color: #5D33B0;
+    letter-spacing: 0.1em;
+}
+
+.process-step h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    margin: 8px 0;
+    color: #111111;
+}
+
+.process-step p {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #444444;
+    margin: 0;
+}
+
+/* Video Modal */
+.video-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 12, 0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.video-modal-backdrop.is-open {
+    display: flex;
+}
+
+.video-modal-dialog {
+    width: min(920px, 100%);
+    background: #141416;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+.video-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-modal-close {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+.video-modal-body {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: #000000;
+}
+
+.video-modal-body iframe,
+.video-modal-body video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 1024px) {
+    .divisions-grid {
+        grid-template-columns: 1fr;
+    }
+    .featured-case-inner {
+        grid-template-columns: 1fr;
+    }
+    .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+    .client-marquee {
+        gap: 32px;
+    }
+    .client-marquee-track {
+        gap: 32px;
+    }
+}
+
+/* =========================================================
+   PHASE 2C + 2D: WHATSAPP & FAQ ACCORDION
+   ========================================================= */
+.floating-wa-btn {
+    position: fixed;
+    left: max(20px, env(safe-area-inset-left));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #25D366;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    z-index: 9990;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floating-wa-btn:hover,
+.floating-wa-btn:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.faq-section {
+    padding: 80px 5vw;
+    background: #fafafa;
+}
+
+.faq-container {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.faq-header h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 8px 0 32px;
+    color: #111111;
+}
+
+.faq-item {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.faq-trigger {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.15rem;
+    color: #111111;
+    cursor: pointer;
+}
+
+.faq-trigger[aria-expanded="true"] {
+    color: #5D33B0;
+}
+
+.faq-panel {
+    padding: 0 0 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: #444444;
+}
